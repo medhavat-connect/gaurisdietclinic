@@ -167,40 +167,69 @@
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": "5.0",
-          "reviewCount": "3",
+          "reviewCount": "5",
           "bestRating": "5",
           "worstRating": "1"
         },
         "review": [
           {
             "@type": "Review",
-            "author": { "@type": "Person", "name": "Sneha M." },
+            "author": { "@type": "Person", "name": "Mrs. Shibani D. (Canada)" },
             "reviewRating": {
               "@type": "Rating",
               "ratingValue": "5",
               "bestRating": "5"
             },
-            "reviewBody": "Thanks to Gauri's guidance, I lost 8 kg in 3 months. The plans were practical and never felt restrictive."
+            "reviewBody": "Gauri is incredibly knowledgeable, supportive, and responsive. She customizes diet plans to fit personal food preferences, making them easy to follow and sustainable. Her guidance and healthy recipes make the journey enjoyable. Highly recommend her for a personalized approach to nutrition!"
           },
           {
             "@type": "Review",
-            "author": { "@type": "Person", "name": "Pradnya S." },
+            "author": {
+              "@type": "Person",
+              "name": "Prof. Mrs. Rajani K. (Satara, India)"
+            },
             "reviewRating": {
               "@type": "Rating",
               "ratingValue": "5",
               "bestRating": "5"
             },
-            "reviewBody": "Managing my diabetes has become much easier with a practical plan that fits my corporate travel schedule."
+            "reviewBody": "In just 30 days, I successfully lost 5 kg at the age of 59 through a personalized, balanced, and sustainable diet plan with Gauri's Diet Clinic. Beyond weight loss, I feel more energetic, healthier, and confident, and I am truly grateful for the guidance, continuous support, and positive lifestyle changes."
           },
           {
             "@type": "Review",
-            "author": { "@type": "Person", "name": "Neha K." },
+            "author": { "@type": "Person", "name": "Mrs. Dana R. (Oman)" },
             "reviewRating": {
               "@type": "Rating",
               "ratingValue": "5",
               "bestRating": "5"
             },
-            "reviewBody": "I finally feel more in control of my PCOD symptoms and energy. This is not just a diet, it's a lifestyle."
+            "reviewBody": "Lost 20 kg in 1 year at the age of 52 with Gauri's Diet Clinic's personalised diabetic weight-loss programme. My HbA1c improved to approximately 5.2%, and I am currently off diabetes medication under my treating doctor's supervision through consistent and sustainable lifestyle changes."
+          },
+          {
+            "@type": "Review",
+            "author": {
+              "@type": "Person",
+              "name": "Ms. Priya Shah (Gujarat, India)"
+            },
+            "reviewRating": {
+              "@type": "Rating",
+              "ratingValue": "5",
+              "bestRating": "5"
+            },
+            "reviewBody": "With a personalised Jain weight-loss and health improvement programme for PCOD and prediabetes, I lost 7 kg in just 40 days—from 93 kg to 86 kg—along with improved menstrual cycle regularity and minimal body pain. Thank you so much! I'm really happy with this progress and feeling great."
+          },
+          {
+            "@type": "Review",
+            "author": {
+              "@type": "Person",
+              "name": "Mrs. Pradnya H. (New Jersey, USA)"
+            },
+            "reviewRating": {
+              "@type": "Rating",
+              "ratingValue": "5",
+              "bestRating": "5"
+            },
+            "reviewBody": "Dt. Gauri's meal plan was so easy, sustainable, and perfectly suited to me. It improved my stamina, helped control my blood sugar levels, and even reduced my insulin dosage under medical supervision. Her guidance is truly personalized, supportive, and never judgmental—I finally feel healthier and stronger."
           }
         ]
       }
@@ -838,7 +867,132 @@
         font-variation-settings: "FILL" 1;
       }
 
+      /* Continuous Loop Feedback Band */
+      .feedback-loop-viewport {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        padding: 0.25rem 0;
+        -webkit-mask-image: linear-gradient(
+          to right,
+          transparent 0%,
+          #000000 4%,
+          #000000 96%,
+          transparent 100%
+        );
+        mask-image: linear-gradient(
+          to right,
+          transparent 0%,
+          #000000 4%,
+          #000000 96%,
+          transparent 100%
+        );
+      }
+
+      .feedback-loop-track {
+        display: flex;
+        width: max-content;
+        will-change: transform;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .feedback-loop-track {
+          animation: feedbackMarqueeLoop 50s linear infinite;
+        }
+      }
+
+      .feedback-loop-viewport:hover .feedback-loop-track,
+      .feedback-loop-viewport:focus-within .feedback-loop-track,
+      .feedback-loop-track.is-paused {
+        animation-play-state: paused;
+      }
+
+      .feedback-loop-group {
+        display: flex;
+        align-items: stretch;
+        gap: 1.25rem;
+        padding-right: 1.25rem;
+        flex-shrink: 0;
+      }
+
+      @keyframes feedbackMarqueeLoop {
+        0% {
+          transform: translate3d(0, 0, 0);
+        }
+        100% {
+          transform: translate3d(-50%, 0, 0);
+        }
+      }
+
+      .feedback-card {
+        width: clamp(300px, 82vw, 390px);
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-radius: 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.07);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        padding: 1.25rem 1.5rem;
+        color: #ffffff;
+        transition:
+          border-color 0.3s ease,
+          background-color 0.3s ease;
+      }
+
+      .feedback-card:hover {
+        border-color: rgba(255, 188, 45, 0.65);
+        background: rgba(255, 255, 255, 0.11);
+      }
+
+      .feedback-card .star-rating {
+        margin-bottom: 0.5rem;
+      }
+
+      .feedback-card-body {
+        font-size: 0.9rem;
+        line-height: 1.55;
+        color: rgba(255, 255, 255, 0.92);
+        margin: 0;
+      }
+
+      .feedback-card-footer {
+        margin-top: 1rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .feedback-location-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.25rem 0.65rem;
+        border-radius: 9999px;
+        background: rgba(255, 188, 45, 0.16);
+        border: 1px solid rgba(255, 188, 45, 0.4);
+        color: #ffbc2d;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+      }
+
       @media (prefers-reduced-motion: reduce) {
+        .feedback-loop-viewport {
+          overflow-x: auto;
+          -webkit-mask-image: none;
+          mask-image: none;
+          padding-bottom: 1rem;
+        }
+        .feedback-loop-group[aria-hidden="true"] {
+          display: none;
+        }
         .tilt-card,
         .float-slow,
         .float-slow-delay,
@@ -1989,47 +2143,47 @@
         </div>
       </section>
 
-      <!-- Testimonials -->
+      <!-- Testimonials / Client Feedback Continuous Loop Band -->
       <section
-        class="py-12 lg:py-section-gap bg-[#15366b] text-alabaster overflow-hidden scroll-reveal"
+        class="py-6 lg:py-8 bg-[#15366b] text-alabaster overflow-hidden scroll-reveal"
         id="success"
       >
         <div
           class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop"
         >
           <div
-            class="flex flex-col lg:flex-row justify-between items-center text-center lg:items-end lg:text-left mb-8 lg:mb-14 gap-8"
+            class="flex flex-col lg:flex-row justify-between items-center text-center lg:items-end lg:text-left mb-6 gap-4"
           >
             <div class="max-w-xl">
               <span
-                class="font-label-sm text-[#FFBC2D] tracking-[0.2em] uppercase block mb-4"
-                >Proven Outcomes</span
+                class="font-label-sm text-[#FFBC2D] tracking-[0.2em] uppercase block mb-2"
+                >Client Feedback</span
               >
               <h2 class="font-headline-lg text-headline-md md:text-headline-lg">
                 Client Success Stories
               </h2>
             </div>
-            <div class="flex gap-4">
+            <div class="flex items-center gap-3">
               <button
-                class="w-10 h-10 lg:w-12 lg:h-12 rounded-full border border-white/25 bg-white/10 text-alabaster flex items-center justify-center hover:bg-[#FFBC2D] hover:text-black hover:border-[#FFBC2D] transition-colors"
-                aria-label="Previous stories"
+                id="feedback-loop-toggle"
+                type="button"
+                class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-alabaster hover:bg-[#FFBC2D] hover:text-obsidian hover:border-[#FFBC2D] transition-colors"
+                aria-label="Pause client feedback loop"
               >
-                <span class="material-symbols-outlined">west</span>
-              </button>
-              <button
-                class="w-10 h-10 lg:w-12 lg:h-12 rounded-full border border-white/25 bg-white/10 text-alabaster flex items-center justify-center hover:bg-[#FFBC2D] hover:text-black hover:border-[#FFBC2D] transition-colors"
-                aria-label="Next stories"
-              >
-                <span class="material-symbols-outlined">east</span>
+                <span
+                  class="material-symbols-outlined text-base"
+                  id="feedback-loop-toggle-icon"
+                  aria-hidden="true"
+                  >pause</span
+                >
+                <span id="feedback-loop-toggle-label">Pause</span>
               </button>
             </div>
           </div>
-          <div
-            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-gutter"
-            id="testimonials-grid"
-          >
-            <!-- Testimonial cards are rendered by JS from the testimonials data below,
-                 since every card shares the same 5-star markup. -->
+        </div>
+        <div class="feedback-loop-viewport">
+          <div class="feedback-loop-track" id="testimonials-track">
+            <!-- Continuous loop groups rendered by JS from the testimonials data below -->
           </div>
         </div>
       </section>
@@ -2440,19 +2594,34 @@
 
       const testimonials = [
         {
+          author: "Mrs. Shibani D.",
+          location: "Canada",
           quote:
-            "Thanks to Gauri’s guidance, I lost 8 kg in 3 months. The plans were practical and never felt restrictive.",
-          author: "Sneha M.",
+            "Gauri is incredibly knowledgeable, supportive, and responsive. She customizes diet plans to fit personal food preferences, making them easy to follow and sustainable. Her guidance and healthy recipes make the journey enjoyable. Highly recommend her for a personalized approach to nutrition.",
         },
         {
+          author: "Prof. Mrs. Rajani K.",
+          location: "Satara, India",
           quote:
-            "Managing my diabetes has become much easier with a practical plan that fits my corporate travel schedule.",
-          author: "Pradnya S.",
+            "In just 30 days, I lost 5 kg at 59 through a personalized, balanced, and sustainable diet plan with Gauri’s Diet Clinic. Beyond weight loss, I feel more energetic, healthier, and confident, and am truly grateful for the guidance, continuous support, and positive lifestyle changes.",
         },
         {
+          author: "Mrs. Dana R.",
+          location: "Oman",
           quote:
-            "I finally feel more in control of my PCOD symptoms and energy. This is not just a diet, it's a lifestyle.",
-          author: "Neha K.",
+            "Lost 20 kg in 1 year at the age of 52 with Gauri’s Diet Clinic’s personalised diabetic weight-loss programme. HbA1c improved to approximately 5.2%, and currently off diabetes medication under medical supervision through consistent commitment and sustainable lifestyle changes.",
+        },
+        {
+          author: "Ms. Priya Shah",
+          location: "Gujarat, India",
+          quote:
+            "With a personalised Jain weight-loss and health improvement programme for PCOD and prediabetes, I achieved a 7 kg weight loss from 93 kg to 86 kg in 40 days, along with improved menstrual cycle regularity and minimal body pain. I'm really happy with this progress and feeling great.",
+        },
+        {
+          author: "Mrs. Pradnya H.",
+          location: "New Jersey, USA",
+          quote:
+            "Dt. Gauri’s meal plan was so easy, sustainable, and perfectly suited to me. It improved my stamina, helped control my blood sugar levels, and even reduced my insulin dosage under medical supervision. Her guidance is truly personalized, supportive, and never judgmental. I finally feel healthier and stronger.",
         },
       ];
 
@@ -2511,7 +2680,7 @@
         return Array.from({ length: 5 })
           .map(
             () =>
-              `<span class="material-symbols-outlined text-[#FFBC2D] text-sm lg:text-base">star</span>`,
+              `<span class="material-symbols-outlined text-[#FFBC2D] text-sm lg:text-base" aria-hidden="true">star</span>`,
           )
           .join("");
       }
@@ -2581,18 +2750,54 @@
         });
       }
 
+      function renderTestimonialCard(t) {
+        return `
+          <article class="feedback-card">
+            <div>
+              <div class="star-rating flex gap-1" role="img" aria-label="5 out of 5 stars">${starRatingHtml()}</div>
+              <p class="feedback-card-body">“${t.quote}”</p>
+            </div>
+            <div class="feedback-card-footer">
+              <div class="font-label-sm uppercase tracking-wider text-alabaster font-semibold text-sm">
+                ${t.author}
+              </div>
+              <div class="feedback-location-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#icon-map-pin" />
+                </svg>
+                <span>${t.location}</span>
+              </div>
+            </div>
+          </article>`;
+      }
+
       function renderTestimonials() {
-        const grid = document.getElementById("testimonials-grid");
-        grid.innerHTML = testimonials
-          .map(
-            (t, i) => `
-              <div class="border-l border-on-primary-fixed-variant pl-6 lg:pl-8 pt-4${i === testimonials.length - 1 ? " md:col-span-2 lg:col-span-1" : ""}">
-                <div class="star-rating flex gap-1 mb-6">${starRatingHtml()}</div>
-                <p class="font-body-lg text-body-md lg:text-body-lg mb-8 italic">“${t.quote}”</p>
-                <div class="font-label-sm uppercase tracking-widest text-[#FFBC2D]">${t.author}</div>
-              </div>`,
-          )
-          .join("");
+        const track = document.getElementById("testimonials-track");
+        if (!track) return;
+        const cardsMarkup = testimonials.map(renderTestimonialCard).join("");
+        track.innerHTML = `
+          <div class="feedback-loop-group">${cardsMarkup}</div>
+          <div class="feedback-loop-group" aria-hidden="true">${cardsMarkup}</div>
+        `;
+
+        const toggleBtn = document.getElementById("feedback-loop-toggle");
+        const toggleIcon = document.getElementById("feedback-loop-toggle-icon");
+        const toggleLabel = document.getElementById(
+          "feedback-loop-toggle-label",
+        );
+        if (toggleBtn && toggleIcon && toggleLabel) {
+          toggleBtn.addEventListener("click", () => {
+            const paused = track.classList.toggle("is-paused");
+            toggleIcon.textContent = paused ? "play_arrow" : "pause";
+            toggleLabel.textContent = paused ? "Play" : "Pause";
+            toggleBtn.setAttribute(
+              "aria-label",
+              paused
+                ? "Play client feedback loop"
+                : "Pause client feedback loop",
+            );
+          });
+        }
       }
 
       function renderFaqs() {
